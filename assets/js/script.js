@@ -5,11 +5,13 @@ let URL = 'https://pokeapi.co/api/v2/pokemon/';
 async function carregarPokemons() {
     listPokemon.innerHTML = '';
 
-    for (let i = 1; i <= 151; i++) {
-        const response = await fetch(URL + i);
-        const data = await response.json();
-        mostrarPokemon(data);
-    }
+    const pokemons = await Promise.all(
+        Array.from({ length: 151 }, (_, i) =>
+            fetch(URL + (i + 1)).then(res => res.json())
+        )
+    );
+
+    pokemons.forEach(mostrarPokemon);
 }
 
 carregarPokemons();
